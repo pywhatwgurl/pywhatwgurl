@@ -16,16 +16,24 @@ pywhatwgurl is tested against the official [Web Platform Tests (WPT)](https://gi
 
 ### Test Results
 
-| Category | Tests | Status |
-|----------|-------|--------|
-| URL parsing | 873 | ✅ 100% |
-| URL setters | 274 | ✅ 100% |
-| URL setters stripping | 144 | ✅ 100% |
-| URLSearchParams | 139 | ✅ 100% |
-| Percent encoding | 7 | ✅ 100% |
-| IDNA/ToASCII | 5,342 | ⚠️ See below |
+Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
-**Total conformance tests: 7,162 (7,151 passed, 1 skipped, 10 xfailed)**
+| Category | pytest tests | Result |
+|----------|-------------:|--------|
+| URL parsing | 904 | All passed |
+| URL setters | 284 | All passed |
+| URL setters stripping | 252 | All passed |
+| URLSearchParams | 105 | All passed |
+| URL and URLSearchParams integration | 7 | All passed |
+| URL static methods | 17 | All passed |
+| URL JSON serialization | 1 | Passed |
+| Percent encoding | 1 | All 7 UTF-8 vectors passed |
+| IDNA | 5,392 | 5,381 passed, 1 skipped, 10 xpassed |
+| ToASCII | 261 | All passed |
+| **Total conformance tests** | **7,224** | **7,213 passed, 1 skipped, 10 xpassed** |
+
+The full suite also includes 52 unit tests. Of the 7,276 tests collected,
+7,265 passed, 1 was skipped and 10 xpassed.
 
 ### Running Conformance Tests
 
@@ -37,21 +45,22 @@ cd pywhatwgurl
 # Install dependencies
 uv sync
 
+# Download the pinned WPT fixtures
+uv run python util/wpt_url_test_data.py download --dest_dir tests/conformance/data
+
 # Run conformance tests
 uv run pytest tests/conformance/
 ```
 
 ## IDNA Processing
 
-IDNA (Internationalized Domain Names in Applications) tests are marked as expected failures because the Python `idna` library follows stricter RFC 5891/5892 rules than the WHATWG URL Standard's lenient UTS46 processing.
+The suite checks each IDNA vector through both `domain_to_ascii()` and the
+`URL` constructor. Five vectors carry an expected-failure marker. Both tests
+passed for each of them, so pytest reported 10 unexpected passes (`xpassed`).
+Only the constructor test skips the empty-domain input.
 
-The WHATWG URL Standard specifies IDNA with:
-
-- `CheckHyphens` = false
-- `VerifyDnsLength` = false
-
-Our implementation configures these options, but some edge cases still differ due to underlying library behavior. Real-world domain names work correctly.
-
+The WHATWG URL Standard specifies `CheckHyphens=false` and
+`VerifyDnsLength=false` for non-strict domain-to-ASCII processing.
 
 ## Comparison with urllib.parse
 

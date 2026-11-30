@@ -15,7 +15,7 @@ Status
 ------
 - **100% WHATWG URL Standard conformance** for core URL parsing
 - Full `URL` and `URLSearchParams` API implementation
-- See [Conformance](#conformance) for IDNA limitations
+- See [Conformance](#conformance) for test results and IDNA coverage
 
 Installation
 ------------
@@ -81,26 +81,22 @@ Conformance
 -----------
 This library targets **100% conformance** with the [WHATWG URL Standard](https://url.spec.whatwg.org/) for core URL parsing, validated against the official [Web Platform Tests](https://github.com/web-platform-tests/wpt/tree/master/url).
 
-| Test Suite | Status |
-|------------|--------|
-| URL parsing (urltestdata) | ✅ 873/873 (100%) |
-| URL setters | ✅ 274/274 (100%) |
-| URL setters stripping | ✅ 144/144 (100%) |
-| URLSearchParams | ✅ 139/139 (100%) |
-| Percent-encoding | ✅ 7/7 (100%) |
-| IDNA/ToASCII | ⚠️ xfail (see below) |
+Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
+| Test suite | pytest results |
+|------------|----------------|
+| URL parsing | 904 passed |
+| URL setters | 284 passed |
+| URL setters stripping | 252 passed |
+| URLSearchParams | 105 passed, plus 7 URL integration tests passed |
+| URL static methods and JSON serialization | 17 passed and 1 passed, respectively |
+| Percent-encoding | 1 passed (7 UTF-8 vectors) |
+| IDNA | 5,381 passed, 1 skipped, 10 xpassed |
+| ToASCII | 261 passed |
 
-### IDNA Limitations
-
-IDNA tests are marked as expected failures (`xfail`) because the Python `idna` library follows stricter RFC 5891/5892 rules than the WHATWG URL Standard's lenient UTS46 processing.
-
-**Why not fix these?**
-1. No Python WHATWG-compliant IDNA implementation exists
-2. Even non-Python implementations with custom IDNA handling still fall short of full compliance
-3. Real-world domains work correctly — failures are obscure edge cases
-
-For details, see [tests/conformance/README.md](tests/conformance/README.md).
+The conformance suite collected **7,224 tests**. The 10 IDNA tests marked
+as expected failures passed. The URL constructor test skips the empty-domain
+input. See the [conformance test breakdown](tests/conformance/README.md).
 
 Supply Chain Security
 ---------------------
