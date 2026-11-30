@@ -6,7 +6,7 @@ This directory contains tests that validate `pywhatwgurl` against the [Web Platf
 
 Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
-| JSON file | WPT vectors | Python test file | pytest results |
+| JSON File | WPT Vectors | Test File | pytest results |
 |-----------|------------:|------------------|----------------|
 | `urltestdata.json` | 904 | `test_wpt_urltestdata.py` | 904 passed |
 | `setters_tests.json` | 284 | `test_wpt_setters.py` | 284 passed |
@@ -15,19 +15,13 @@ Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.c
 | `IdnaTestV2.json` | 2,676 | `test_wpt_idna.py` | 5,341 passed, 1 skipped, 10 xpassed |
 | `IdnaTestV2-removed.json` | 20 | `test_wpt_idna.py` | 40 passed |
 
-URL parsing, setters and percent-encoding account for **1,195 WPT vectors**.
-One pytest test loops over all seven percent-encoding vectors. Each ToASCII
-vector runs through three paths and each IDNA vector through two.
+URL parsing, setters and percent-encoding cover **1,195 WPT vectors**. One pytest test checks all seven percent-encoding vectors.
 
-## IDNA results
+## IDNA Tests
 
-All ten tests marked as expected failures passed with `idna 3.20`. They cover
-five vectors through both `domain_to_ascii()` and the URL constructor. The
-constructor test skips the empty-domain input.
+Five IDNA vectors are marked as expected failures in two tests each. All ten passed (`xpassed`). The URL constructor test skips the empty-domain input.
 
-Including the tests with inline inputs, pytest collected **7,224 conformance
-tests** and reported **7,213 passed, 1 skipped, 10 xpassed**. The
-[traceability matrix](WPT_TRACEABILITY.md) maps the suites to their WPT files.
+**Total conformance tests: 7,224 (7,213 passed, 1 skipped, 10 xpassed).** See the [traceability matrix](WPT_TRACEABILITY.md) for the breakdown.
 
 ## Running Tests
 

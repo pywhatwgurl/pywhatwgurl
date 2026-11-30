@@ -15,7 +15,7 @@ Status
 ------
 - **100% WHATWG URL Standard conformance** for core URL parsing
 - Full `URL` and `URLSearchParams` API implementation
-- See [Conformance](#conformance) for test results and IDNA coverage
+- See [Conformance](#conformance) for IDNA test results
 
 Installation
 ------------
@@ -83,20 +83,20 @@ This library targets **100% conformance** with the [WHATWG URL Standard](https:/
 
 Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
-| Test suite | pytest results |
-|------------|----------------|
-| URL parsing | 904 passed |
-| URL setters | 284 passed |
-| URL setters stripping | 252 passed |
-| URLSearchParams | 105 passed, plus 7 URL integration tests passed |
-| URL static methods and JSON serialization | 17 passed and 1 passed, respectively |
-| Percent-encoding | 1 passed (7 UTF-8 vectors) |
+| Test Suite | Status |
+|------------|--------|
+| URL parsing (urltestdata) | ✅ 904/904 |
+| URL setters | ✅ 284/284 |
+| URL setters stripping | ✅ 252/252 |
+| URLSearchParams | ✅ 105/105 |
+| URL and URLSearchParams integration | ✅ 7/7 |
+| URL static methods | ✅ 17/17 |
+| URL JSON serialization | ✅ 1/1 |
+| Percent-encoding | ✅ 1/1 (7 UTF-8 vectors) |
 | IDNA | 5,381 passed, 1 skipped, 10 xpassed |
-| ToASCII | 261 passed |
+| ToASCII | ✅ 261/261 |
 
-The conformance suite collected **7,224 tests**. The 10 IDNA tests marked
-as expected failures passed. The URL constructor test skips the empty-domain
-input. See the [conformance test breakdown](tests/conformance/README.md).
+**Total conformance tests: 7,224.** For details, see [tests/conformance/README.md](tests/conformance/README.md).
 
 Supply Chain Security
 ---------------------

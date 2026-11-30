@@ -1,28 +1,28 @@
 # WPT URL Test Traceability Matrix
 
-This matrix maps the top-level JavaScript test files in the pinned
-[WPT URL directory](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url) to the Python conformance suite.
+This matrix maps the JavaScript tests in the pinned [WPT URL directory](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url) to the Python conformance suite.
 
 ## Summary
 
-| Top-level WPT JavaScript test files | Count |
-|------------------------------------|------:|
-| Files mapped to Python tests below | 24 |
+| Category | Files |
+|----------|------:|
+| WPT files with Python equivalents | 24 |
 | Browser-only files | 4 |
-| Lone-surrogate setter file without a Python test mapping | 1 |
-| **Total** | **29** |
+| Lone-surrogate setter tests | 1 |
+| **Total WPT JS test files** | **29** |
 
-The five inline cases in `url-setters-lone-surrogates.any.js` exercise URL
-setters with lone surrogates. WPT keeps them outside `setters_tests.json`.
+The five inline cases in `url-setters-lone-surrogates.any.js` have no Python test mapping.
+
+---
 
 ## Applicable Tests
 
 ### URL and IDNA Tests
 
-| WPT JS File | Python Test File | Python fixture | pytest tests |
-|-------------|------------------|--------------|-------|
+| WPT JS File | Python Test File | Data File(s) | Tests |
+|-------------|------------------|--------------|------:|
 | `url-constructor.any.js` | `test_wpt_urltestdata.py` | `urltestdata.json` | 904 |
-| `url-origin.any.js` | `test_wpt_urltestdata.py` | `urltestdata.json` | Included in the 904 parsing tests |
+| `url-origin.any.js` | `test_wpt_urltestdata.py` | `urltestdata.json` | (included above) |
 | `url-setters.any.js` | `test_wpt_setters.py` | `setters_tests.json` | 284 |
 | `url-statics-canparse.any.js` | `test_wpt_url_statics.py` | Inline cases | 8 |
 | `url-statics-parse.any.js` | `test_wpt_url_statics.py` | Inline cases | 9 |
@@ -34,8 +34,7 @@ setters with lone surrogates. WPT keeps them outside `setters_tests.json`.
 
 ### Inline Tests (URLSearchParams)
 
-Pytest collects 105 tests in `test_wpt_urlsearchparams.py`. Some Python
-tests exercise multiple operations. The module covers these WPT files:
+`test_wpt_urlsearchparams.py` collects 105 tests across these WPT files.
 
 - `urlencoded-parser.any.js`
 - `urlsearchparams-constructor.any.js`
@@ -72,8 +71,8 @@ tests exercise multiple operations. The module covers these WPT files:
 
 ## Data Files
 
-| WPT File | pywhatwgurl File | WPT vectors |
-|----------|------------------|------------|
+| WPT File | pywhatwgurl File | WPT Vectors |
+|----------|------------------|------------:|
 | `resources/urltestdata.json` | `data/urltestdata.json` | 904 |
 | `resources/setters_tests.json` | `data/setters_tests.json` | 284 |
 | `resources/toascii.json` | `data/toascii.json` | 87 |
