@@ -33,8 +33,6 @@ Results on CPython 3.10 through 3.14 with `idna 3.20` and [WPT `2fa965b`](https:
 
 **Total conformance tests: 7,224 (7,223 passed, 1 skipped).**
 
-Including the 48 unit tests, the full suite collected 7,272 tests.
-
 ### Running Conformance Tests
 
 ```bash

@@ -125,8 +125,4 @@ The five inline cases in `url-setters-lone-surrogates.any.js` have no Python tes
 
 Results on CPython 3.10 through 3.14 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
-| Scope | Collected | Passed | Skipped | Xpassed | Xfailed |
-|-------|----------:|-------:|--------:|--------:|--------:|
-| Conformance | 7,224 | 7,223 | 1 | 0 | 0 |
-| Unit | 48 | 48 | 0 | 0 | 0 |
-| **Full suite** | **7,272** | **7,271** | **1** | **0** | **0** |
+**Total conformance tests: 7,224 (7,223 passed, 1 skipped).**
