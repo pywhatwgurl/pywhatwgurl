@@ -7,7 +7,7 @@ inputs:
   commit:
     description: 'Pinned WPT commit hash to fetch URL resources from'
     required: false
-    default: 'c48d58747e1f211527fb695fd60548a997fae617'
+    default: 'd29e99bec8fbf722fda01122834433e967427c6d'
 runs:
   using: "composite"
   steps:
