@@ -59,6 +59,8 @@ Five IDNA vectors are marked as expected failures for both `domain_to_ascii()` a
 The WHATWG URL Standard specifies `CheckHyphens=false` and
 `VerifyDnsLength=false` for non-strict domain-to-ASCII processing.
 
+UTS #46 prohibits a combining mark at the start of a label. pywhatwgurl checks this using Python's `unicodedata`. With `idna 3.20`, CPython 3.10.19 treats U+1E4EC as unassigned and accepts a label starting with that character. CPython 3.14.7 recognizes the mark and rejects the label. See the [UTS #46 validity criteria](https://www.unicode.org/reports/tr46/#Validity_Criteria).
+
 ## Comparison with urllib.parse
 
 | Feature | pywhatwgurl | urllib.parse |

@@ -15,7 +15,7 @@ Status
 ------
 - **100% WHATWG URL Standard conformance** for core URL parsing
 - Full `URL` and `URLSearchParams` API implementation
-- See [Conformance](#conformance) for IDNA test results
+- See [Conformance](#conformance) for IDNA test results and [limitations](#idna-limitations)
 
 Installation
 ------------
@@ -97,6 +97,10 @@ Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.c
 | ToASCII | ✅ 261/261 |
 
 **Total conformance tests: 7,224.** For details, see [tests/conformance/README.md](tests/conformance/README.md).
+
+### IDNA Limitations
+
+pywhatwgurl uses the Python `idna` library for Unicode mapping and applies the WHATWG URL Standard's domain checks. Some checks depend on Python's Unicode data. Older interpreters can accept a domain label that starts with a combining mark they do not yet recognize. See [IDNA processing](docs/about/compliance.md#idna-processing) for an example.
 
 Supply Chain Security
 ---------------------
