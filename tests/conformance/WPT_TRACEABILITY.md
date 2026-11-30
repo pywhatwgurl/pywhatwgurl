@@ -128,5 +128,5 @@ Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.c
 | Scope | Collected | Passed | Skipped | Xpassed | Xfailed |
 |-------|----------:|-------:|--------:|--------:|--------:|
 | Conformance | 7,224 | 7,213 | 1 | 10 | 0 |
-| Unit | 52 | 52 | 0 | 0 | 0 |
-| **Full suite** | **7,276** | **7,265** | **1** | **10** | **0** |
+| Unit | 48 | 48 | 0 | 0 | 0 |
+| **Full suite** | **7,272** | **7,261** | **1** | **10** | **0** |

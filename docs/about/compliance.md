@@ -33,7 +33,7 @@ Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.c
 
 **Total conformance tests: 7,224 (7,213 passed, 1 skipped, 10 xpassed).**
 
-Including the 52 unit tests, the full suite collected 7,276 tests.
+Including the 48 unit tests, the full suite collected 7,272 tests.
 
 ### Running Conformance Tests
 
