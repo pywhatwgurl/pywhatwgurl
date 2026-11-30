@@ -16,7 +16,7 @@ pywhatwgurl is tested against the official [Web Platform Tests (WPT)](https://gi
 
 ### Test Results
 
-Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
+Results on CPython 3.10 through 3.14 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
 | Category | Tests | Status |
 |----------|------:|--------|
@@ -28,10 +28,10 @@ Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.c
 | URL static methods | 17 | All passed |
 | URL JSON serialization | 1 | Passed |
 | Percent encoding | 1 | All 7 UTF-8 vectors passed |
-| IDNA | 5,392 | 5,381 passed, 1 skipped, 10 xpassed |
+| IDNA | 5,392 | 5,391 passed, 1 skipped |
 | ToASCII | 261 | All passed |
 
-**Total conformance tests: 7,224 (7,213 passed, 1 skipped, 10 xpassed).**
+**Total conformance tests: 7,224 (7,223 passed, 1 skipped).**
 
 Including the 48 unit tests, the full suite collected 7,272 tests.
 
@@ -54,7 +54,7 @@ uv run pytest tests/conformance/
 
 ## IDNA Processing
 
-Five IDNA vectors are marked as expected failures for both `domain_to_ascii()` and the `URL` constructor. All ten tests passed (`xpassed`). The constructor test skips the empty-domain input.
+Each IDNA vector is tested through `domain_to_ascii()` and the `URL` constructor. The constructor test skips the empty-domain input.
 
 The WHATWG URL Standard specifies `CheckHyphens=false` and
 `VerifyDnsLength=false` for non-strict domain-to-ASCII processing.

@@ -13,7 +13,7 @@ Pure Python implementation of the WHATWG URL Standard. The goal is a small, spec
 
 Status
 ------
-- **100% WHATWG URL Standard conformance** for core URL parsing
+- Passes all core URL parsing cases in the pinned Web Platform Tests
 - Full `URL` and `URLSearchParams` API implementation
 - See [Conformance](#conformance) for IDNA test results and [limitations](#idna-limitations)
 
@@ -81,7 +81,7 @@ Conformance
 -----------
 This library targets **100% conformance** with the [WHATWG URL Standard](https://url.spec.whatwg.org/) for core URL parsing, validated against the official [Web Platform Tests](https://github.com/web-platform-tests/wpt/tree/master/url).
 
-Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
+Results on CPython 3.10 through 3.14 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
 | Test Suite | Status |
 |------------|--------|
@@ -93,7 +93,7 @@ Results on CPython 3.10.19 with `idna 3.20` and [WPT `2fa965b`](https://github.c
 | URL static methods | ✅ 17/17 |
 | URL JSON serialization | ✅ 1/1 |
 | Percent-encoding | ✅ 1/1 (7 UTF-8 vectors) |
-| IDNA | 5,381 passed, 1 skipped, 10 xpassed |
+| IDNA | 5,391 passed, 1 skipped |
 | ToASCII | ✅ 261/261 |
 
 **Total conformance tests: 7,224.** For details, see [tests/conformance/README.md](tests/conformance/README.md).
@@ -110,7 +110,7 @@ Supply Chain Security
 Roadmap
 -------
 - ✅ Implement URL parsing/serialization per WHATWG URL Standard
-- ✅ Validate against the official URL test suite (100% conformance)
+- ✅ Validate against the official URL test suite
 - Ship a minimal, typed API suitable for frameworks and tooling
 
 WPT URL test data
