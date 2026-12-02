@@ -48,6 +48,8 @@ def main() -> None:
         parser.error(
             f"Unicode {version} does not match IDNA mapping {uts46data.__version__}"
         )
+    if not source.rstrip().endswith("\n# EOF"):
+        parser.error("missing final # EOF marker")
 
     ranges = _mark_ranges(source)
     if not ranges:
