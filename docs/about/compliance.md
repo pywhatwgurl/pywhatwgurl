@@ -57,7 +57,20 @@ Each IDNA vector is tested through `domain_to_ascii()` and the `URL` constructor
 The WHATWG URL Standard specifies `CheckHyphens=false` and
 `VerifyDnsLength=false` for non-strict domain-to-ASCII processing.
 
-UTS #46 prohibits a combining mark at the start of a label. pywhatwgurl checks this using Python's `unicodedata`. With `idna 3.20`, CPython 3.11 accepts a domain label beginning with U+1E4EC. CPython 3.12 recognizes that character as a combining mark and rejects the label. See the [UTS #46 validity criteria](https://www.unicode.org/reports/tr46/#Validity_Criteria).
+UTS #46 prohibits a nonspacing, spacing or enclosing mark at the start of a label after mapping and normalization. pywhatwgurl uses Unicode 18.0.0 category data for this check, matching the locked `idna 3.20` mapping. Across CPython 3.10 through 3.14, `domain_to_ascii("\u05c8test.example")` returns `None` and `URL("https://\u05c8test.example/")` raises `ValueError`.
+
+After a Hebrew letter, the same mark is valid. For example, `"\u05d0\u05c8.example"` converts to `xn--wdbp.example`. The WHATWG non-strict ASCII path still accepts an already encoded domain such as `xn--test-fsf.example`. See the [UTS #46 validity criteria](https://www.unicode.org/reports/tr46/#Validity_Criteria) and the [WHATWG domain parser](https://url.spec.whatwg.org/#concept-domain-to-ascii).
+
+### Normalization
+
+NFC normalization and some other checks, including bidirectional text validation, use the interpreter's Unicode data. Unicode 18 assigns combining classes 10 and 21 to U+05C8 and U+05C9 respectively. NFC puts U+05C8 first when both marks follow ALEF. The following results apply to both `domain_to_ascii(label)` and `URL(f"https://{label}/").hostname` with `idna 3.20` on CPython 3.10 through 3.14. [Unicode 18 character data](https://www.unicode.org/Public/18.0.0/ucd/UnicodeData.txt)
+
+| Python label | Expected with Unicode 18 NFC | Observed |
+|---|---|---|
+| `"\u05d0\u05c8\u05c9"` | `xn--wdbct` | `xn--wdbct` |
+| `"\u05d0\u05c9\u05c8"` | `xn--wdbct` | `xn--wdbbu` |
+
+Aligning NFC with the mapping's Unicode version is a separate follow-up. Both spellings should yield `xn--wdbct` through both APIs on every supported interpreter.
 
 ## Comparison with urllib.parse
 

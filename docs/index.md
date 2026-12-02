@@ -56,7 +56,7 @@ The WHATWG URL Standard defines how browsers act, refining the generic URI synta
 | Unicode support | ✅ UTS #46 domain processing | ℹ️ Varies by implementation |
 | Edge cases | ✅ Specified behavior | ℹ️ Flexible |
 
-pywhatwgurl uses Python's Unicode data for some IDNA checks. See [IDNA processing](about/compliance.md#idna-processing) for a version-dependent example.
+With the locked `idna 3.20` mapping, pywhatwgurl checks the first character of each mapped label against Unicode 18.0.0 category data. For example, `URL("https://\u05c8test.example/")` raises `ValueError` on CPython 3.10 through 3.14. Normalization still depends on the interpreter's Unicode version. See [IDNA processing](about/compliance.md#idna-processing).
 
 ## Staying Current
 

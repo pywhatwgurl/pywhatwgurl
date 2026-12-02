@@ -100,7 +100,7 @@ Results on CPython 3.10 through 3.14 with `idna 3.20` and [WPT `2fa965b`](https:
 
 ### IDNA Limitations
 
-pywhatwgurl uses the Python `idna` library for Unicode mapping and applies the WHATWG URL Standard's domain checks. Some checks depend on Python's Unicode data. Older interpreters can accept a domain label that starts with a combining mark they do not yet recognize. See [IDNA processing](docs/about/compliance.md#idna-processing) for an example.
+pywhatwgurl uses Unicode 18.0.0 category data with the locked `idna 3.20` mapping to reject mapped labels that start with a combining mark. For example, `domain_to_ascii("\u05c8test.example")` returns `None` on CPython 3.10 through 3.14. NFC normalization still uses the interpreter's Unicode data. See [IDNA processing](docs/about/compliance.md#idna-processing).
 
 Supply Chain Security
 ---------------------

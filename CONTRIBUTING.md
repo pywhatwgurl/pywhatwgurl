@@ -57,6 +57,20 @@ git checkout -b fix/your-bug-fix
 3. Update documentation if applicable
 4. Run the test suite
 
+### Updating the IDNA mapping
+
+When an `idna` update changes `idna.uts46data.__version__`, regenerate the
+initial-mark table from that Unicode release's `extracted/DerivedGeneralCategory.txt`.
+With the locked environment and a local copy of the data, run
+
+```bash
+uv run --no-sync --offline python util/generate_unicode_marks.py /tmp/DerivedGeneralCategory.txt > /tmp/pywhatwgurl-unicode-marks.py &&
+    cp /tmp/pywhatwgurl-unicode-marks.py pywhatwgurl/_unicode_marks.py
+```
+
+Review the source URL, checksum and Unicode license notice with the table update.
+The IDNA unit tests check that the table and mapping use the same Unicode version.
+
 ### Running Tests
 
 ```bash
