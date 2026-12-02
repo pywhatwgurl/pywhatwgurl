@@ -13,9 +13,9 @@ Pure Python implementation of the WHATWG URL Standard. The goal is a small, spec
 
 Status
 ------
-- **100% WHATWG URL Standard conformance** for core URL parsing
+- Passes all core URL parsing cases in the pinned Web Platform Tests
 - Full `URL` and `URLSearchParams` API implementation
-- See [Conformance](#conformance) for IDNA limitations
+- See [Conformance](#conformance) for IDNA test results and [limitations](#idna-limitations)
 
 Installation
 ------------
@@ -81,26 +81,26 @@ Conformance
 -----------
 This library targets **100% conformance** with the [WHATWG URL Standard](https://url.spec.whatwg.org/) for core URL parsing, validated against the official [Web Platform Tests](https://github.com/web-platform-tests/wpt/tree/master/url).
 
+Results on CPython 3.10 through 3.14 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
+
 | Test Suite | Status |
 |------------|--------|
-| URL parsing (urltestdata) | ✅ 873/873 (100%) |
-| URL setters | ✅ 274/274 (100%) |
-| URL setters stripping | ✅ 144/144 (100%) |
-| URLSearchParams | ✅ 139/139 (100%) |
-| Percent-encoding | ✅ 7/7 (100%) |
-| IDNA/ToASCII | ⚠️ xfail (see below) |
+| URL parsing (urltestdata) | ✅ 904/904 |
+| URL setters | ✅ 284/284 |
+| URL setters stripping | ✅ 252/252 |
+| URLSearchParams | ✅ 105/105 |
+| URL and URLSearchParams integration | ✅ 7/7 |
+| URL static methods | ✅ 17/17 |
+| URL JSON serialization | ✅ 1/1 |
+| Percent-encoding | ✅ 1/1 (7 UTF-8 vectors) |
+| IDNA | 5,391 passed, 1 skipped |
+| ToASCII | ✅ 261/261 |
 
+**Total conformance tests: 7,224.** For details, see [tests/conformance/README.md](tests/conformance/README.md).
 
 ### IDNA Limitations
 
-IDNA tests are marked as expected failures (`xfail`) because the Python `idna` library follows stricter RFC 5891/5892 rules than the WHATWG URL Standard's lenient UTS46 processing.
-
-**Why not fix these?**
-1. No Python WHATWG-compliant IDNA implementation exists
-2. Even non-Python implementations with custom IDNA handling still fall short of full compliance
-3. Real-world domains work correctly — failures are obscure edge cases
-
-For details, see [tests/conformance/README.md](tests/conformance/README.md).
+pywhatwgurl uses Unicode 18.0.0 category data with the locked `idna 3.20` mapping to reject mapped labels that start with a combining mark. For example, `domain_to_ascii("\u05c8test.example")` returns `None` on CPython 3.10 through 3.14. NFC normalization still uses the interpreter's Unicode data. See [IDNA processing](docs/about/compliance.md#idna-processing).
 
 Supply Chain Security
 ---------------------
@@ -110,7 +110,7 @@ Supply Chain Security
 Roadmap
 -------
 - ✅ Implement URL parsing/serialization per WHATWG URL Standard
-- ✅ Validate against the official URL test suite (100% conformance)
+- ✅ Validate against the official URL test suite
 - Ship a minimal, typed API suitable for frameworks and tooling
 
 WPT URL test data

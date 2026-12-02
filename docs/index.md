@@ -17,7 +17,7 @@
 
 Unlike Python's built-in `urllib.parse`, which follows RFC 3986/3987, pywhatwgurl prioritizes web compatibility:
 
-- ✅ **Browser-compatible URL parsing** — Parse URLs exactly like Chrome, Firefox, and Safari
+- ✅ **Browser-compatible URL parsing** — Parse URLs using the WHATWG URL algorithm
 - ✅ **Modern API** — Familiar `URL` and `URLSearchParams` classes matching the Web API
 - ✅ **Pure Python** — No compiled dependencies, works everywhere Python runs
 - ✅ **Type-annotated** — Full type hints for excellent IDE support
@@ -51,10 +51,12 @@ The WHATWG URL Standard defines how browsers act, refining the generic URI synta
 
 | Feature | WHATWG URL | RFC 3986 |
 |---------|------------|----------|
-| Browser compatibility | ✅ Matches browsers exactly | ⚠️ Defines generic syntax |
+| Browser compatibility | ✅ Defines browser URL parsing | ⚠️ Defines generic syntax |
 | Error handling | ✅ Strictly defined | ℹ️ Implementation-dependent |
-| Unicode support | ✅ Full IDNA (UTS #46) | ℹ️ Varies by implementation |
+| Unicode support | ✅ UTS #46 domain processing | ℹ️ Varies by implementation |
 | Edge cases | ✅ Specified behavior | ℹ️ Flexible |
+
+With the locked `idna 3.20` mapping, pywhatwgurl checks the first character of each mapped label against Unicode 18.0.0 category data. For example, `URL("https://\u05c8test.example/")` raises `ValueError` on CPython 3.10 through 3.14. Normalization still depends on the interpreter's Unicode version. See [IDNA processing](about/compliance.md#idna-processing).
 
 ## Staying Current
 

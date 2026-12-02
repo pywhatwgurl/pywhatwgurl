@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Added standard CPython 3.14 to the declared classifiers and required CI test matrix.
 
+### Changed
+
+- Raised the minimum `idna` version to 3.20 to handle domain names containing characters added in Unicode 18.
+
+### Fixed
+
+- Reject Unicode domain labels that start with a combining mark from Unicode 18.0.0 on all supported CPython versions.
+
 ## [0.1.2] - 2026-07-14
 
 ### Changed

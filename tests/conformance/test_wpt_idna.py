@@ -25,28 +25,11 @@ def _load_all_idna_cases() -> List[Tuple[str, Mapping[str, Any]]]:
     return cases
 
 
-# Known failing test indices where Python's idna library is stricter than WHATWG
-_XFAIL_INDICES = {1823, 1824, 1911, 1912, 1913}
-
 _ALL_CASES = _load_all_idna_cases()
-
-_PARAMS = [
-    pytest.param(
-        (source, case),
-        marks=pytest.mark.xfail(
-            reason="IDNA edge case: Python idna library stricter than WHATWG",
-            strict=False,
-        ),
-    )
-    if source == "idna" and i in _XFAIL_INDICES
-    else (source, case)
-    for i, (source, case) in enumerate(_ALL_CASES)
-]
-
 _IDS = [make_case_id(source, i, case) for i, (source, case) in enumerate(_ALL_CASES)]
 
 
-@pytest.mark.parametrize("idna_case", _PARAMS, ids=_IDS)
+@pytest.mark.parametrize("idna_case", _ALL_CASES, ids=_IDS)
 def test_idna_case(idna_case: Tuple[str, Mapping[str, Any]]) -> None:
     """Test domain_to_ascii against IDNA test vectors."""
     source, case = idna_case
@@ -66,11 +49,11 @@ def test_idna_case(idna_case: Tuple[str, Mapping[str, Any]]) -> None:
         )
 
 
-@pytest.mark.parametrize("idna_case", _PARAMS, ids=_IDS)
+@pytest.mark.parametrize("idna_case", _ALL_CASES, ids=_IDS)
 def test_idna_via_url_constructor(idna_case: Tuple[str, Mapping[str, Any]]) -> None:
     """Test IDNA domain processing via URL constructor.
 
-    Per WPT IdnaTestV2.window.js: constructing URL with IDNA domain should
+    Per WPT IdnaTestV2.any.js: constructing URL with IDNA domain should
     process the domain and set host/hostname/pathname/href correctly.
     """
     source, case = idna_case

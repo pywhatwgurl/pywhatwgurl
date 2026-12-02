@@ -22,10 +22,12 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from bisect import bisect_right
 
 import idna
 from idna.core import IDNABidiError, IDNAError, InvalidCodepoint
 
+from ._unicode_marks import MARK_BOUNDARIES
 from .encoding import FORBIDDEN_DOMAIN_CODE_POINTS
 
 # Unicode dots that should be treated as label separators
@@ -73,9 +75,9 @@ def _check_label_initial_combiner(label: str) -> bool:
     """
     if not label:
         return True
-    # General_Category Mark includes Mn (Nonspacing_Mark), Mc (Spacing_Combining_Mark), Me (Enclosing_Mark)
-    category = unicodedata.category(label[0])
-    return not category.startswith("M")
+    # An odd insertion index is inside a half-open Unicode Mark range.
+    boundary_index = bisect_right(MARK_BOUNDARIES, ord(label[0]))
+    return boundary_index % 2 == 0
 
 
 def _validate_label(label: str, be_strict: bool) -> bool:

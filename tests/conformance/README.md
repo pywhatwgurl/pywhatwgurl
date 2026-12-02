@@ -4,29 +4,24 @@ This directory contains tests that validate `pywhatwgurl` against the [Web Platf
 
 ## Test Data Coverage
 
-| JSON File | Test Cases | Test File | Status |
-|-----------|------------|-----------|--------|
-| `urltestdata.json` | 869 | `test_wpt_urltestdata.py` | ✅ 100% |
-| `setters_tests.json` | 274 | `test_wpt_setters.py` | ✅ 100% |
-| `percent-encoding.json` | 6 | `test_wpt_percent_encoding.py` | ✅ 100% |
-| `toascii.json` | 87 | `test_wpt_toascii.py` | ⚠️ xfail |
-| `IdnaTestV2.json` | 2,671 | `test_wpt_idna.py` | ⚠️ xfail |
-| `IdnaTestV2-removed.json` | 20 | `test_wpt_idna.py` | ⚠️ xfail |
+Results on CPython 3.10 through 3.14 with `idna 3.20` and [WPT `2fa965b`](https://github.com/web-platform-tests/wpt/tree/2fa965b55c94cbb2f15324aa8a149500fd5f05f9/url).
 
-**In-scope tests: 1,149 (100% passing)**
+| JSON File | WPT Vectors | Test File | pytest results |
+|-----------|------------:|------------------|----------------|
+| `urltestdata.json` | 904 | `test_wpt_urltestdata.py` | 904 passed |
+| `setters_tests.json` | 284 | `test_wpt_setters.py` | 284 passed |
+| `percent-encoding.json` | 7 | `test_wpt_percent_encoding.py` | 1 passed |
+| `toascii.json` | 87 | `test_wpt_toascii.py` | 261 passed |
+| `IdnaTestV2.json` | 2,676 | `test_wpt_idna.py` | 5,351 passed, 1 skipped |
+| `IdnaTestV2-removed.json` | 20 | `test_wpt_idna.py` | 40 passed |
 
-## IDNA Tests (xfail)
+URL parsing, setters and percent-encoding cover **1,195 WPT vectors**. One pytest test checks all seven percent-encoding vectors.
 
-IDNA tests are marked as expected failures (`xfail`) because the Python `idna` library follows stricter RFC 5891/5892 rules than the WHATWG URL Standard's lenient UTS46 processing.
+## IDNA Tests
 
-### Why Not Fix These?
+Each IDNA vector is tested through `domain_to_ascii()` and the `URL` constructor. The constructor test skips the empty-domain input.
 
-1. **No Python WHATWG-compliant IDNA exists** — The `idna` library is the best available option
-2. **Custom UTS46 would be error-prone** — WHATWG leniency exists for browser compatibility, not correctness
-3. **Real-world domains work correctly** — Failures are obscure edge cases
-
-> [!NOTE]
-> Custom IDNA handling alone is not enough to reach full compliance on these tests.
+**Total conformance tests: 7,224 (7,223 passed, 1 skipped).** See the [traceability matrix](WPT_TRACEABILITY.md) for the breakdown.
 
 ## Running Tests
 
@@ -34,6 +29,6 @@ IDNA tests are marked as expected failures (`xfail`) because the Python `idna` l
 # Run all conformance tests
 uv run pytest tests/conformance/ -v
 
-# Run only in-scope tests (URL parsing, setters, percent-encoding)
+# Run the 1,571 conformance tests outside the IDNA and ToASCII modules
 uv run pytest tests/conformance/ -v --ignore=tests/conformance/test_wpt_idna.py --ignore=tests/conformance/test_wpt_toascii.py
 ```
