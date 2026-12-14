@@ -20,7 +20,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 CHUNK_SIZE = 8192
-DEFAULT_WPT_COMMIT = "c48d58747e1f211527fb695fd60548a997fae617"
+DEFAULT_WPT_COMMIT = "db49fbe837e09ba20962e232f6cd5c5085e5cde3"
 BASE_URL_TEMPLATE = (
     "https://raw.githubusercontent.com/web-platform-tests/wpt/{commit}/url/"
 )

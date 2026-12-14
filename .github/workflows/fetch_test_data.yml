@@ -1,7 +1,7 @@
 name: Fetch WPT URL Test Data
 
 env:
-  WPT_URL_COMMIT: c48d58747e1f211527fb695fd60548a997fae617
+  WPT_URL_COMMIT: db49fbe837e09ba20962e232f6cd5c5085e5cde3
   WPT_TEST_DATA_PATH: tests/conformance/data
 
 on:
